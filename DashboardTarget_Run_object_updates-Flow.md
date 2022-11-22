@@ -15,7 +15,7 @@ We'll build the on-demand version first. This is really a very simple flow:
 5. If you think you might need it, you could add additional pause elements before some of those subflows.
 6. Activate this flow.
 
-Now you have a flow ready that will update all dashboardtargets asynchronously. This is suitable for adding to your dashboardtarget record page or Lightning page as a button.
+Now you have a flow ready that will update all dashboardtargets asynchronously. This is suitable for adding to your dashboardtarget record page or Lightning page as a button, as noted [here](https://github.com/mkolodner/DynamicGaugeTargets/wiki#further-post-install-ideas).
 
 ### Scheduled Flow 
 Building a schedule-triggered flow allows you to have your dashboardtargets update regularly so they keep up with any changes that might happen, such as students coming or going from your program. And having already built the on-demand version it's really easy to make the scheduled version.
