@@ -19,7 +19,7 @@ The automation in this package has a dependency on UnofficialSF's flow component
 
 If you want to use this project in real life I **strongly** recommend that you test in a sandbox first! 
 
-1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/).
+1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/){:target="_blank"} first or you will get an install error.
 2. Install the unmanaged package:
 * Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
 * Sandbox Install: https://test.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
