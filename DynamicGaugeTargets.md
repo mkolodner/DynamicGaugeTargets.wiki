@@ -20,6 +20,7 @@ The automation in this package has a dependency on UnofficialSF's flow component
 If you want to use this project in real life I **strongly** recommend that you test in a sandbox first! 
 
 1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) first or you will get an install error.
+
 2. Install the unmanaged package:
 * Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
 * Sandbox Install: https://test.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
@@ -27,11 +28,16 @@ If you select Install for Admins only then only the system administrator profile
 
 ## Post-Install Instructions
 1. The Before-Save flow that keeps __SOQL Query__ updated based on __SOQL WHERE Clause__ installs in a ready-to-use state. You just need to activate it.
+
 2. The other flows install as flow templates. _Do not activate those._ You should Save As to create a new flow before activating your version. (I don't recommend activating the original flow because any later installation of a version of this package will revert the flow to the packaged flow. So any changes you made will be lost.)
 
 ## Further Post-Install Ideas
 1. The packaged template DashboardTargets_Contact_targets only updates dashboardtargets that are about contact records. You will want to make versions of this flow for any other objects you or your users are going to have auto-updated dashboardtargets about. (Don't forget to add to the DashboardTargets_Contact_targets whenever you make a flow for updating dashboardtargets about a new object!)
+
 2. As noted above, I expect that the packaged template flow to update all dashboardtargets (DashboardTarget_Run_object_updates) will be saved as a Schedule Triggered Flow that runs at least once per day to keep auto-updated dashboardtargets up-to-date. But you also might want to keep an auto-launched version of this flow and then put a button on the DashboardTarget page layout to update all targets right away. This will allow users to build new auto-update dashboardtargets without having to wait until the next day for them to have a value in Target.
+* You could create a New Action on DashboardTarget that launches this flow, then add that to the page layout.
+* Or you could install the free [Launch Flow in Modal](https://appexchange.salesforce.com/listingDetail?listingId=a0N3A00000FMYinUAH&tab=e) from SalesforceLabs and put it on the DashboardTarget Lightning Page for users to click.
+
 
 ## Acknowledgments
 
