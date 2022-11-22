@@ -31,6 +31,8 @@ If you select Install for Admins only then only the system administrator profile
 
 2. The other flows install as flow templates. _Do not activate those._ You should Save As to create a new flow before activating your version. (I don't recommend activating the original flow because any later installation of a version of this package will revert the flow to the packaged flow. So any changes you made will be lost.)
 
+3. Go create your first dashboard with dynamically-set gauges!
+
 ## Further Post-Install Ideas
 1. The packaged template DashboardTargets_Contact_targets only updates dashboardtargets that are about contact records. You will want to make versions of this flow for any other objects you or your users are going to have auto-updated dashboardtargets about. (Don't forget to add to the DashboardTargets_Contact_targets whenever you make a flow for updating dashboardtargets about a new object!)
 
@@ -38,6 +40,8 @@ If you select Install for Admins only then only the system administrator profile
 * You could create a New Action on DashboardTarget that launches this flow, then add that to the page layout.
 * Or you could install the free [Launch Flow in Modal](https://appexchange.salesforce.com/listingDetail?listingId=a0N3A00000FMYinUAH&tab=e) from SalesforceLabs and put it on the DashboardTarget Lightning Page for users to click.
 ![A button on the DashboardTargets page created with Launch Flow in Modal](https://github.com/mkolodner/DynamicGaugeTargets/blob/25df21d663d412dc0f2a7651439a87f0a284e56e/Wiki%20Images/Recalculate%20Button.png)
+
+3. You may want to edit the page layout and/or override the predefined actions on that layout to hide the Change Owner button (if not relevant for your usage) or the Clone button (if you don't want users to be able to clone existing DashboardTarget records.)
 
 ## Acknowledgments
 
