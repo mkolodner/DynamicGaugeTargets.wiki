@@ -8,46 +8,32 @@ An example of a manual record could be "2023 fundraising target." This is a numb
 
 An auto-updated example would be something like "Enrolled Students." Since students could come and go at any time, you want this record to update itself if/when there are any changes. Then any dashboard gauges based on this number (example: "% of enrolled students with a GPA above 3.5") would automatically readjust the top target when students leave the program.
 
-The DashboardTarget object is relatively simple, with just seven fields to support creating and naming a target, a description, and the SOQL that would be used to auto-update it. There are validation rules to prevent mixing up manually-updated and auto-update records. Note that there is no validation that the values in __Object API Name__ or __SOQL Query__ are valid. If an incorrect object name is in the field then the flow will error when it tries to run the SOQL query.
+The DashboardTarget object is relatively simple, with just seven fields to support creating and naming a target, a description, and the SOQL that would be used to auto-update it. There are validation rules to prevent mixing up manually-updated and auto-update records. Note that there is no validation that the values in __Object API Name__ or __SOQL Query__ are valid. If an incorrect object name is in the field then the flow will error when it tries to run the SOQL query. (Having validation that the object API names exist would require a much more complicated implementation, probably with code.)
 
 Included in this repo are three flows to act on DashboardTarget objects:
 1. **DashboardTarget_BeforeSave_Update_SOQL_Query** - This is a before save record-triggered flow. Because we wanted to have the ability to have a longer SOQL WHERE clause field than 255 characters, this flow works as though the SOQL Query field were a formula. Whenever a DashboardTarget record's __Object API Name__ or __SOQL WHERE clause__ fields are updated it updates the __SOQL Query__ field to keep it up to date.
-2. **DashboardTargets_Contact_targets** - This is an autolaunched flow that gathers all auto-updated records that use the Contact object and runs their SOQL Query to fill their target. This is meant to be launched by some kind of scheduled automation. If you have DashboardTarget records that look at other objects than Contact you will want to copy this flow for each object.
-3. **DashboardTarget_Run_object_updates** - This flow is a template for what you would use to put in place automation to regularly refresh your automatic targets. It's built as an auto-launched flow but is really meant to be saved as a new Schedule Triggered Flow and set to run once per day, for example. I put a pause element of zero days before the flow calls DashboardTargets_Contact_targets. If you do this for each object-based subflow you need to use you will ensure that SOQL query limits are reset between each subflow. (Not that I expect most users will have so many DashboardTarget records that it will be a problem.) 
+2. **DashboardTargets_Contact_targets** - This is an autolaunched flow that gathers all auto-updated records that use the Contact object and runs their SOQL Query to fill their target. This is meant to be launched by some kind of scheduled automation (see #3.) If you have DashboardTarget records that look at other objects than Contact you will want to copy this flow for each object.
+3. **DashboardTarget_Run_object_updates** - This flow is a template for what you would use to put in place automation to regularly refresh your automatic targets. It's built as an auto-launched flow but is really meant to be saved as a new Schedule Triggered Flow and set to run once per day, for example. I put a pause element of zero days before the flow calls DashboardTargets_Contact_targets so that SOQL Query limits are reset. If you think you will have a lot of dashboardtarget records you can modify this flow to further break up your flow into separate transactions to avoid limits. 
 
-
-There is a dependency on UnofficialSF's flow component for using SQOL (https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) which gets automatically installed in scratch orgs. If you want to use this project in a sandbox or in production you will need to install that component first.
-
-The repository also has a mapping and sample dataset that will insert accounts, contacts, and dashboardtargets. All but one of those dashboardtargets have no value in Target but will be filled if you run the DashboardTargets_Contact_targets flow.
-
-The dev.json includes the setting for turning off persistent browser caching (enableS1EncryptedStoragePref2).
-
-## Development
-
-To work on this project in a scratch org:
-
-1. [Set up CumulusCI](https://cumulusci.readthedocs.io/en/latest/tutorial.html)
-2. Run `cci flow run dev_org --org dev` to deploy this project.
-3. Run `cci org browser dev` to open the org in your browser.
+The automation in this package has a dependency on UnofficialSF's flow component for using SQOL (https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) which gets automatically installed in scratch orgs based on this repo. If you want to use this project in a sandbox or in production you will need to install that component before installing DynamicGaugeTargets.
 
 ## Use
 
-If you want to use this project in real life I **strongly** recommend you deploy it to a sandbox first, test, and then deploy from the sandbox to production. I hope to create an unmanaged package at some point once I learn how to do that. So for now: Steps to deploy to a sandbox:
+If you want to use this project in real life I **strongly** recommend test in a sandbox first. 
 
-1. Connect your sandbox to SFDX
-    1. a. sfdx force:auth:web:login --setalias __aliasforsandbox__ --instanceurl https://test.salesforce.com 
-    2. (once taken to test.salesforce.com you can click to use a custom domain)
-2. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) in your sandbox, since it's required for one of this project's flows. 
-3. Delete from your local copy of the project's force-app folder all the parts of it that you do not want to deploy (and are going to cause you errors if you try.) This means:
-    1. Folder: dashboards (because the running user won't exist)
-    2. Folder: reports (irrelevant)
-    3. Folder: applications (I assume you don't want or need to modify the standard Sales app in your sandbox)
-    4. Folders for Account and Contact within the objects folder. (All that's there are list views and you shouldn't need them.)
-    5. folder: profiles (you wouldn't be able to deploy the admin profile without heavy editing anyway)
-4. Deploy the metadata:
-    1. sfdx force:source:deploy -u __aliasforsandbox__ -p 'force-app'
-5. Once deployed you will need to modify field level security for all of the deployed fields, plus CRUD and tab visibility for DashboardTarget (or nobody will be able to see them--even you!)
-6. Don't forget to modify and/or activate the flows that are installed.
+## Install Instructions:
+1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/).
+2. Install the unmanaged package:
+* Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
+* Sandbox Install: https://test.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
+If you select Install for Admins only then only the system administrator profile will have visibility for the DashboardTargets tab and create/read/edit permissions on the object. There are two permission sets included for giving visibility for non-admin users. Or you can choose Install for All Users and edit permissions will be given to other profiles. (Including Delete permissions, which you might want to manage...)
+
+## Post-Install Instructions
+1. The Before-Save flow that keeps __SOQL Query__ updated based on __SOQL WHERE Clause__ installs in a ready-to-use state. You just need to activate it.
+2. The other flows install as flow templates. Do not activate those. You should Save As to create a new flow before activating your version. 
+
+## Further Post-Install Ideas
+1. 
 
 ## Acknowledgments
 
