@@ -19,7 +19,7 @@ The automation in this package has a dependency on UnofficialSF's flow component
 
 ## Use
 
-If you want to use this project in real life I **strongly** recommend test in a sandbox first. 
+If you want to use this project in real life I **strongly** recommend that you test in a sandbox first! 
 
 ## Install Instructions:
 1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/).
