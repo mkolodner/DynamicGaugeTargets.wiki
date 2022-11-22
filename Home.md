@@ -31,7 +31,9 @@ If you select Install for Admins only then only the system administrator profile
 
 2. The other flow installs as a flow template. _Do not activate this._ You should Save As to create a new flow before activating your version. (I don't recommend activating the original flow because any later installation of a version of this package will revert the flow to the packaged flow. So any changes you made will be lost.)
 
-3. Go create your first dashboard with dynamically-set gauges!
+3. Add to your organization's Salesforce documentation about what you've just installed. [Here is some suggested language.](https://github.com/mkolodner/DynamicGaugeTargets/wiki/User-Focused-Documentation)
+
+4. Go create your first dashboard with dynamically-set gauges!
 ![A Dashboard with Dynamic Gauges](https://github.com/mkolodner/DynamicGaugeTargets/blob/6b2066281e12ae1d9dacf3c6f10172b51ce6d646/Wiki%20Images/A%20Dynamic%20Gauges%20Dashboard.png)
 
 ## Further Post-Install Ideas
