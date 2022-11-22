@@ -3,10 +3,13 @@ If you've installed DashboardTargets and are looking to document them in your or
 ***
 
 In order to create target numbers for [dashboard Dynamic Gauge components](https://www.google.com/url?q=https%3A%2F%2Fhelp.salesforce.com%2Fs%2FarticleView%3Fid%3Dsf.dashboards_lex_chart_gauge.htm%26type%3D5&sa=D&sntz=1&usg=AOvVaw0CSxi4YmdQLAfQizYljeXr) we have an object called DashboardTargets. For example, if we want to have dashboard gauges to see how we are doing against a goal like "70% of high school students should have a GPA of 3.5 or greater" we would have to constantly update the dashboard when the number of enrolled students changes. But by making a dynamic dashboard gauge and pointing it at a record (like "Enrolled HS Students")
+
 ![](https://github.com/mkolodner/DynamicGaugeTargets/blob/7753eee224093a2f8cc5079a5ef253b96657276f/Wiki%20Images/A%20Dynamic%20Gauges%20Dashboard.png)
+
 as long as that record is up to date, the gauge will show our progress toward the right goal number!
 
 Setting up that dynamic gauge component on the dashboard takes just a moment extra compared to setting a manual target on that gauge:
+
 ![Setting up a dynamic gauge](https://github.com/mkolodner/DynamicGaugeTargets/blob/7753eee224093a2f8cc5079a5ef253b96657276f/Wiki%20Images/Adding%20a%20dynamic%20gauge.png)
 
 DashboardTarget records store a value that will be used as the target number on a dashboard gauge and come in two types:
