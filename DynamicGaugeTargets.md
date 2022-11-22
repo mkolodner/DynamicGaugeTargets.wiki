@@ -15,11 +15,10 @@ Included in this repo are three flows to act on DashboardTarget objects:
 
 The automation in this package has a dependency on UnofficialSF's flow component for using SQOL (https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) which gets automatically installed in scratch orgs based on this repo. If you want to use this project in a sandbox or in production you will need to install that component before installing DynamicGaugeTargets.
 
-## Use
+## Install Instructions:
 
 If you want to use this project in real life I **strongly** recommend that you test in a sandbox first! 
 
-## Install Instructions:
 1. Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/).
 2. Install the unmanaged package:
 * Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI0z
