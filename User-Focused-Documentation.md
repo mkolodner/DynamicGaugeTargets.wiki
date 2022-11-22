@@ -13,10 +13,10 @@ Setting up that dynamic gauge component on the dashboard takes just a moment ext
 ![Setting up a dynamic gauge](https://github.com/mkolodner/DynamicGaugeTargets/blob/7753eee224093a2f8cc5079a5ef253b96657276f/Wiki%20Images/Adding%20a%20dynamic%20gauge.png)
 
 DashboardTarget records store a value that will be used as the target number on a dashboard gauge and come in two types:
-* Manual - A manual dashboard target is simply a number that you enter that can then be used on dashboard gauges in one or more places. It's easier to update that single record than have to edit each dashboard component each time it changes.
-* Auto-Updated - These records are kept up to date automatically and their target value is filled based on a [SOQL query](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm) that you enter on the record. (While a little harder to learn than building report filters, you should be able to replicate the record count of just about any report using SOQL.) 
+* **Manual** - A manual dashboard target is simply a number that you enter that can then be used on dashboard gauges in one or more places. It's easier to update that single record than have to edit each dashboard component each time it changes.
+* **Auto-Updated** - These records are kept up to date automatically and their target value is filled based on a [SOQL query](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm) that you enter on the record. (While a little harder to learn than building report filters, you should be able to replicate the record count of just about any report using SOQL.) 
 
-Automation:
+**Automation:**
 There are four flows in our org (as of this writing) that support DashboardTargets:
 1. DashboardTarget_BeforeSave_Update_SOQL_Query - This is a before save record-triggered flow. Because we wanted to have the ability to have a longer SOQL WHERE clause field than 255 characters, this flow works as though the SOQL Query field were a formula. Whenever a DashboardTarget record's Object API Name or SOQL WHERE clause fields are updated it updates the SOQL Query field to keep it up to date.
 2. DashboardTargets_Contact_targets - This is an autolaunched flow that gathers all auto-updated records that use the Contact object and runs their SOQL Query to fill their target. If DashboardTarget records that look at other objects than Contact are created we will want to copy this flow for each object.
