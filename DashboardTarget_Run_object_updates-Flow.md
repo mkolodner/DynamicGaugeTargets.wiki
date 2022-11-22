@@ -1,1 +1,3 @@
-Content needed
+I would have liked to include in this package a template flow for updating all the dashboardtargets once per day. But that flow has to be based on the subflows for each object. And you can't include one of those subflows in in the flow unless it's active, which means I would have to ship the subflow(s) active just to ship this scheduled flow. 
+
+Instead, let me show you how to build your own flow that can update all the dashboardtargets in your org!
