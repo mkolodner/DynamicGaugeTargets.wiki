@@ -1,10 +1,16 @@
-This repository demonstrates creating an object (DashboardTarget) for storing target numbers for [dashboard Dynamic Gauge components](https://help.salesforce.com/s/articleView?id=sf.dashboards_lex_chart_gauge.htm&type=5). Without something like this if you want to use dynamic gauges you need to either base them on a number that already exists on a particular target record (such as a campaign with a Revenue Goal field) or use some other workaround because the dynamic gauges are based on _records_, not on metadata.
+This package creates an object (DashboardTarget) for storing target numbers for [dashboard Dynamic Gauge components](https://help.salesforce.com/s/articleView?id=sf.dashboards_lex_chart_gauge.htm&type=5). 
 
-With a DashboardTarget object you have a convenient place to create records for any gauges you will want to create. The object is built to allow for either manually created and maintained records or records that are automatically updated. 
+Without DashboardTargets or something similar if you want to use dynamic gauges you need to either base them on a number that already exists on a particular target record or use some other workaround. This is because the dynamic gauges are based on _records_, not on metadata. There are use cases where you might already have records, such as a campaign with a Revenue Goal field. But in thinking it through I don't think most of the gauges you would want to make dynamic will have records you can point them to.
 
-An example of a manual record could be "2023 fundraising target." This is a number that staff arrive at through discussion and is not directly generated from data. Using a manual DashboardTarget you can put in the number and use it on a dashboard. If the goal is changed later due to further discussions all you have to do is change the one record and any dashboards based it on will immediately keep pace.
+With DashboardTarget you have a convenient place to create records for any gauges. The object is built to allow for either manually created and maintained records or records that are automatically updated. 
 
-An auto-updated example would be something like "Enrolled Students." Since students could come and go at any time, you want this record to update itself if/when there are any changes. Then any dashboard gauges based on this number (example: "% of enrolled students with a GPA above 3.5") would automatically readjust the top target when students leave the program.
+**Manual Records**
+Example: "2023 fundraising target." 
+This is a number that staff arrive at through discussion and is not directly generated from data. It's probably based on looking at this year's or last year's opportunities and then extrapolating about what you would like, what is possible, etc. Using a manual DashboardTarget you can put in the number you settle on and use it on a dashboard. If you change the goal later due to further discussions, all you have to do is change the one record and any dashboards based it on will immediately keep pace.
+
+**Auto-Updated Records**
+Example: "Enrolled Students." 
+Since students could come and go at any time, you want this record to update itself if/when there are any changes. Then any dashboard gauges based on this number (example: "% of enrolled students with a GPA above 3.5") would automatically readjust the top target when students leave the program.
 
 The DashboardTarget object is relatively simple, with just seven fields to support creating and naming a target, a description, and the SOQL that would be used to auto-update it. There are validation rules to prevent mixing up manually-updated and auto-update records. Note that there is no validation that the values in __Object API Name__ or __SOQL Query__ are valid. If an incorrect object name is in the field then the flow will error when it tries to run the SOQL query. (Having validation that the object API names exist would require a much more complicated implementation, probably with code.)
 
