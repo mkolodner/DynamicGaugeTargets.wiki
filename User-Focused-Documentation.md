@@ -1,4 +1,4 @@
-**If you've installed DashboardTargets and are looking to document them in your org's internal Salesforce information in a user-focused way, here is what I have written in the past. Feel free to start with this and edit/add whatever would be appropriate for your organization:**
+**If you've installed DashboardTargets and are looking to document it in your org's internal Salesforce information in a user-focused way, here is what I have written in the past. Feel free to start with this and edit/add whatever would be appropriate for your organization:**
 
 ***
 
