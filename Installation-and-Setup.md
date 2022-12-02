@@ -20,7 +20,7 @@ If you select Install for Admins only then only the system administrator profile
 ![A Dashboard with Dynamic Gauges](https://github.com/mkolodner/DynamicGaugeTargets/blob/6b2066281e12ae1d9dacf3c6f10172b51ce6d646/Wiki%20Images/A%20Dynamic%20Gauges%20Dashboard.png)
 
 ## Further Post-Install Ideas
-1. The packaged template DashboardTargets_Contact_targets only updates dashboardtargets that are about contact records. You will want to make versions of this flow for any other objects you or your users are going to have auto-updated dashboardtargets about. Make sure that you name these other versions appropriately by switching "Contact" for the object name you are working with.
+1. The packaged flow TEMPLATE_DashboardTargets_Contact_targets only updates dashboardtargets that are about contact records. You will want to make versions of this flow for any other objects you or your users are going to have auto-updated dashboardtargets about. Make sure that you name these other versions appropriately by switching "Contact" for the object name you are working with.
 
 2. As noted above, there is no packaged template flow to update all dashboardtargets. (There is a flow in the repo called DashboardTarget_Run_object_updates, but that is not in the package.) So if you want a Schedule-Triggered Flow that once per day to keep auto-updated dashboardtargets up-to-date you'll have to build it yourself. [Here are the instructions!](https://github.com/mkolodner/DynamicGaugeTargets/wiki/DashboardTarget_Run_object_updates-Flow) 
 
