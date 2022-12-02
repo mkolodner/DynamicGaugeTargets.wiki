@@ -15,6 +15,8 @@ Since students could come and go at any time, you want this record to update its
 
 The DashboardTarget object is relatively simple, with just seven fields to support creating and naming a target, a description, and the SOQL that would be used to auto-update it. There are validation rules to prevent mixing up manually-updated and auto-update records. Note that there is no validation that the values in __Object API Name__ or __SOQL Query__ are valid. If an incorrect object name is in the field then the flow will error when it tries to run the SOQL query. (Having validation that the object API names exist would require a much more complicated implementation, probably with code.)
 
+[Installation instructions are here.](https://github.com/mkolodner/DynamicGaugeTargets/wiki/Installation-and-Setup)
+
 # Components
 In addition to the DashboardTarget object, validation rules, tab, and list view there are two flows to act on DashboardTarget objects:
 1. **DashboardTarget_BeforeSave_Update_SOQL_Query** - This is a before save record-triggered flow. Because we wanted to have the ability to have a longer SOQL WHERE clause field than 255 characters, this flow works as though the SOQL Query field were a formula. Whenever a DashboardTarget record's __Object API Name__ or __SOQL WHERE clause__ fields are updated it updates the __SOQL Query__ field to keep it up to date.
