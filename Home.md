@@ -4,11 +4,11 @@ Without DashboardTargets or something similar if you want to use dynamic gauges 
 
 With DashboardTarget you have a convenient place to create records for any gauges. The object is built to allow for either manually created and maintained records or records that are automatically updated. 
 
-**Manual Records**
+**Manual Records**   
 Example: "2023 fundraising target." 
 This is a number that staff arrive at through discussion and is not directly generated from data. It's probably based on looking at this year's or last year's opportunities and then extrapolating about what you would like, what is possible, etc. Using a manual DashboardTarget you can put in the number you settle on and use it on a dashboard. If you change the goal later due to further discussions, all you have to do is change the one record and any dashboards based it on will immediately keep pace.
 
-**Auto-Updated Records**
+**Auto-Updated Records**   
 Example: "Enrolled Students." 
 Since students could come and go at any time, you want this record to update itself if/when there are any changes. Then any dashboard gauges based on this number (example: "% of enrolled students with a GPA above 3.5") would automatically readjust the top target when students leave the program.
 
