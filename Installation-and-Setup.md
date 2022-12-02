@@ -1,5 +1,6 @@
 If you want to use this project in real life I **strongly** recommend that you test in a sandbox first! 
 
+## Install
 1. **Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) first or you will get an install error.**
 
 2. Install the unmanaged package:
