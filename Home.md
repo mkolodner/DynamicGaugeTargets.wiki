@@ -1,7 +1,7 @@
 This package installs an object (DashboardTarget) for storing target numbers for [dashboard Dynamic Gauge components](https://help.salesforce.com/s/articleView?id=sf.dashboards_lex_chart_gauge.htm&type=5). 
 
 # Use and Function
-Without DashboardTargets or something similar if you want to use dynamic gauges you need to either base them on a number that already exists on a particular target record or use some other workaround. This is because the dynamic gauges are based on _records_, not on metadata. There are use cases where you might already have records, such as a campaign with a Revenue Goal field. But in thinking it through I don't think most of the gauges you would want to make dynamic will have records you can point them to.
+Without DashboardTargets (or something similar), if you want to use dynamic gauges you need to either base them on a number that already exists on a particular record elsewhere in your Salesforce instance or use some other workaround. Dynamic gauges are based on _records_, not on metadata. There are use cases where you might already have records, such as a campaign with a "Revenue Goal" field. But in thinking it through I don't think most of the gauges you would want to make dynamic will have records you can point them to.
 
 With DashboardTarget you have a convenient place to create records for any gauges. The object is built to allow for either manually created and maintained records or records that are automatically updated. 
 
