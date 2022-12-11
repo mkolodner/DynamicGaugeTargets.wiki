@@ -1,6 +1,6 @@
 # Support
 
-If you found this tool useful I would love it if you showed your support through a donation. I am the chairman of the board of ![Enchantment Theatre Company](https://enchantmenttheatre.org), which inspires children to dream, explore, think, and connect through imaginative storytelling onstage and in the classroom.
+If you found this tool useful I would love it if you showed your support through a donation. I am the chairman of the board of **[Enchantment Theatre Company](https://enchantmenttheatre.org)**, which inspires children to dream, explore, think, and connect through imaginative storytelling onstage and in the classroom.
 
 
 ***
