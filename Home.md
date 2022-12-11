@@ -30,6 +30,6 @@ The automation in this package has a dependency on UnofficialSF's flow component
 ***
 ***
 
-**Acknowledgments**
+# Acknowledgments
 
 The idea for developing this project was sparked by my work with [the Academy Group](https://theacademygroup.com).
