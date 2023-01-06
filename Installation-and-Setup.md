@@ -25,8 +25,8 @@ If you select Install for Admins only then only the system administrator profile
 2. As noted above, there is no packaged template flow to update all dashboardtargets. (There is a flow in the repo called DashboardTarget_Run_object_updates, but that is not in the package.) So if you want a Schedule-Triggered Flow that runs once per day to keep auto-updated dashboardtargets up-to-date you'll have to build it yourself. [Here are the instructions!](https://github.com/mkolodner/DynamicGaugeTargets/wiki/Make-a-DashboardTarget_Run_object_updates-Flow) 
 
 3. You also might to put a button on the DashboardTarget page layout to update all targets right away. This will allow users to build new auto-update dashboardtargets without having to wait until the next day for them to have a value in Target.
-* You could create a New Action on DashboardTarget that launches this flow, then add that to the page layout.
-* Or you could install the free [Launch Flow in Modal](https://appexchange.salesforce.com/listingDetail?listingId=a0N3A00000FMYinUAH&tab=e) from SalesforceLabs and put it on the DashboardTarget Lightning Page for users to click.
+* You could create a new Button on DashboardTarget that launches this flow, then add that to the page layout.
+* Or--even better!--you could install the free [Launch Flow in Modal](https://appexchange.salesforce.com/listingDetail?listingId=a0N3A00000FMYinUAH&tab=e) from SalesforceLabs and put it on the DashboardTarget Lightning Page for users to click.
 
 ![A DashboardTargets page with Launch Flow In Modal button](https://github.com/mkolodner/DynamicGaugeTargets/blob/6b2066281e12ae1d9dacf3c6f10172b51ce6d646/Wiki%20Images/Recalculate%20Button.png)
 
