@@ -22,9 +22,9 @@ If you select Install for Admins only then only the system administrator profile
 ## Further Post-Install Ideas
 1. The packaged flow TEMPLATE_DashboardTargets_Contact_targets only updates dashboardtargets that are about contact records. You will want to make versions of this flow for any other objects you or your users are going to have auto-updated dashboardtargets about. Make sure that you name these other versions appropriately by switching "Contact" for the object name you are working with.
 
-2. As noted above, there is no packaged template flow to update all dashboardtargets. (There is a flow in the repo called DashboardTarget_Run_object_updates, but that is not in the package.) So if you want a Schedule-Triggered Flow that runs once per day to keep auto-updated dashboardtargets up-to-date you'll have to build it yourself. [Here are the instructions!](https://github.com/mkolodner/DynamicGaugeTargets/wiki/Make-a-DashboardTarget_Run_object_updates-Flow) 
+2. As noted above, there is no packaged template flow to update all dashboardtargets. (There is a flow in the _repo_ called DashboardTarget_Run_object_updates, but that is not in the _package_.) So if you want a Schedule-Triggered Flow that runs once per day to keep auto-updated dashboardtargets up-to-date you'll have to build it yourself. [Here are the instructions!](https://github.com/mkolodner/DynamicGaugeTargets/wiki/Make-a-DashboardTarget_Run_object_updates-Flow) 
 
-3. You also might to put a button on the DashboardTarget page layout to update all targets right away. This will allow users to build new auto-update dashboardtargets without having to wait until the next day for them to have a value in Target.
+3. You also might put a button on the DashboardTarget page layout to update all targets right away. This will allow users to build new auto-update dashboardtargets without having to wait until the next day for them to have a value in Target.
 * You could create a new Button on DashboardTarget that launches this flow, then add that to the page layout.
 * Or--even better!--you could install the free [Launch Flow in Modal](https://appexchange.salesforce.com/listingDetail?listingId=a0N3A00000FMYinUAH&tab=e) from SalesforceLabs and put it on the DashboardTarget Lightning Page for users to click.
 
