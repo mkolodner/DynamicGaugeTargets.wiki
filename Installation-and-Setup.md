@@ -4,8 +4,8 @@ If you want to use this project in real life I **strongly** recommend that you t
 1. **Make sure that you [install the UnofficialSF flow component](https://unofficialsf.com/a-graphical-soql-query-builder-for-flow/) first or you will get an install error.**
 
 2. Install the unmanaged package:
-   * Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI9K
-   * Sandbox Install: https://test.salesforce.com/packaging/installPackage.apexp?p0=04t8W000003BI9K
+   * Production/Dev/Scratch Install: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t5c0000017y5T
+   * Sandbox Install: https://test.salesforce.com/packaging/installPackage.apexp?p0=04t5c0000017y5T
 
 If you select Install for Admins only then only the system administrator profile will have visibility for the DashboardTargets tab and create/read/edit permissions on the object. There are two permission sets included for giving visibility for non-admin users. Or you can choose Install for All Users and edit permissions will be given to other profiles. (Including Delete permissions, which you might want to manage...)
 
